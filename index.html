@@ -187,7 +187,8 @@ section{position:relative}
 .bar{height:10px;background:rgba(247,244,239,.14);position:relative;overflow:hidden;margin:26px 0 16px}
 .bar i{position:absolute;inset:0;background:linear-gradient(90deg,#E8516A,var(--acc));transform:scaleX(0);transform-origin:left;transition:transform 2.4s cubic-bezier(.3,.6,.2,1)}
 .timeline.in .bar i{transform:scaleX(1)}
-.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.1em;opacity:.7}
+.ticks span:last-child{text-align:right}
+.ticks{display:flex;justify-content:space-between;gap:12px;line-height:1.5;font-family:var(--mono);font-size:12px;letter-spacing:.1em;opacity:.7}
 .timeline p{font-size:18px;line-height:1.55;opacity:.85;max-width:720px}
 
 /* COMPOSITION */
@@ -368,7 +369,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
   .fbottle{height:min(420px,56svh)}.fbottle .halo{width:300px}
   .finfo h3{font-size:40px;margin:16px 0 12px}.finfo p{font-size:16.5px}
   .proc .frame{padding:30px 24px 26px}.proc .ic{width:52px;height:52px;margin-bottom:22px}.proc h3{font-size:24px}.proc p{font-size:16px}
-  .timeline .h{font-size:84px}.timeline p{font-size:16px}.ticks{font-size:10px}
+  .timeline .h{font-size:84px}.timeline p{font-size:16px}.ticks{font-size:11px}.ticks .mid{display:none}
   .eq{flex-wrap:nowrap;gap:5px;margin:26px 0}.eq .c{flex:1 1 0;width:auto;height:auto;aspect-ratio:1;font-size:clamp(11px,3.3vw,14px);min-width:0}.eq .c:not(.no) small{display:none}.eq .op{font-size:20px}
   .vit{gap:14px}.vit .frame{padding:22px}.pills b{width:44px;height:44px;font-size:14px}
   .serve{flex-direction:column;align-items:flex-start;gap:14px}.serve svg{width:96px}.serve p{font-size:16px}
@@ -409,7 +410,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
     <a href="#top" class="logo" aria-label="INSOMNIA">INS<svg><use href="#bean"/></svg>MNIA</a>
     <ul id="menu">
       <li><a href="#flavors">Вкусы</a></li>
-      <li><a href="#process">Как мы делаем</a></li>
+      <li><a href="#process">Как готовим</a></li>
       <li><a href="#where">Где купить</a></li>
       <li><a href="#partners">Партнёрам</a></li>
       <li><a href="#docs">Документы</a></li>
@@ -504,7 +505,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
 <section class="sec" id="process">
   <div class="wrap">
     <div class="sec-head">
-      <div class="rv"><div class="kick">Философия приготовления</div><h2>Как мы<br>делаем</h2></div>
+      <div class="rv"><div class="kick">Философия приготовления</div><h2>Как мы<br>готовим</h2></div>
       <p class="lead rv d2">Производственный процесс продуман до мелочей: минимум контакта зерна с кислородом, никакого металла в контакте с напитком, только стекло на каждом этапе.</p>
     </div>
     <div class="proc">
@@ -517,7 +518,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
       <div>
         <p>Столько настаивается кофе в холодной воде. Медленная экстракция раскрывает вкус зерна и даёт мягкую, долгую бодрость.</p>
         <div class="bar"><i></i></div>
-        <div class="ticks"><span>00:00 · помол</span><span>12:00</span><span>24:00 · фильтрация и сок</span></div>
+        <div class="ticks"><span>00:00<br>помол</span><span class="mid">12:00</span><span>24:00<br>фильтрация и сок</span></div>
       </div>
     </div>
   </div>
@@ -689,7 +690,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
   </div>
 </footer>
 
-<script src="img/tex.js"></script>
+<script src="img/tex.js?v=neck1"></script>
 <script>
 const FL=[
  {k:'Гранат',img:'1-pomegranate',c:'#9E1B32',bg:'#F2E2E2',d:'Терпкий и яркий. Гранатовая кислинка подчёркивает глубину кофе и делает вкус собранным и свежим.',n:['терпкость','яркая кислинка','классика']},
@@ -813,7 +814,7 @@ void main(){
   float rim=clamp((m-e)*2.6,0.,1.);
   vec3 P=L.rgb;float lum=dot(P,vec3(.3,.59,.11));
   /* surface */
-  float ys=.982-uLevel*.84;
+  float ys=.982-uLevel*.895;
   float wv=uTurb*(.0045*sin(v.x*19.+uT*6.)+.0025*sin(v.x*43.-uT*10.)+.006*(fbm(vec2(v.x*5.,uT*1.2))-.5))-uPour*.012*exp(-pow((v.x-.5)/.05,2.));
   wv+=-rim*.006*uLevel;/* meniscus at the walls */
   ys+=wv;float d=v.y-ys;float below=smoothstep(-.0012,.0012,d);
@@ -843,15 +844,17 @@ void main(){
   liq=mix(liq,foamC,foam*.75);
   float men=exp(-abs(d)/.0016)*.55;
   /* empty glass */
-  vec3 glass=uBg*(.955-rim*.30)+vec3(.02)*(1.-rim);
+  float nkz=smoothstep(.142,.128,v.y);
+  vec3 glass=uBg*(.955-rim*mix(.30,.62,nkz))+vec3(.02)*(1.-rim);
+  glass=mix(glass,glass*vec3(.90,.92,.92),nkz*.6);
   glass=mix(glass,uBg*.82,smoothstep(.965,.99,v.y));
   vec3 col=mix(glass,liq,below*step(.0001,uLevel));
   col+=men*vec3(1.)*below*step(.001,uLevel)*(1.-uMix*.6);
   /* inner falling stream */
   float sx=.5+.0015*sin(v.y*30.-uT*18.);
-  float ww=(.044-.012*smoothstep(.13,.9,v.y))*uPour*(1.+.06*sin(v.y*90.-uT*50.));
+  float ww=(.044-.012*smoothstep(.042,.9,v.y))*uPour*(1.+.06*sin(v.y*90.-uT*50.));
   float dx=(v.x-sx)/max(ww,.0001);
-  float inS=step(.13,v.y)*step(v.y,ys+.004)*smoothstep(1.,.75,abs(dx))*step(.001,uPour);
+  float inS=step(.042,v.y)*step(v.y,ys+.004)*smoothstep(1.,.75,abs(dx))*step(.001,uPour);
   float cs=uC/(uC+uJ+.0001);float js=uJ/(uC+uJ+.0001);
   vec3 sc=mix(vec3(.80,.09,.19),vec3(.40,.21,.10),cs);
   vec3 sc2=mix(mix(vec3(.80,.09,.19),vec3(.40,.21,.10),smoothstep(.15,-.15,dx)),sc,abs(cs-js));
@@ -860,6 +863,8 @@ void main(){
   /* impact splash */
   vec2 sp=vec2((v.x-sx)*30.,(v.y-ys)*60.+uT*14.);float spl=step(.8,h(floor(sp)))*smoothstep(.45,.1,length(fract(sp)-.5));
   col=mix(col,sc*1.2,spl*uPour*smoothstep(.05,.0,abs(v.x-sx))*smoothstep(-.035,0.,d)*step(d,0.));
+  float nk=step(v.y,.135);float th=nk*(smoothstep(.006,.0,abs(v.y-.0675))+smoothstep(.006,.0,abs(v.y-.0822))+smoothstep(.006,.0,abs(v.y-.0968))+smoothstep(.005,.0,abs(v.y-.107)));
+  col*=1.-.14*th*(1.-below);
   /* glass specular from the real photo */
   col+=hl*vec3(1.)*.92;
   gl_FragColor=vec4(col*m,m);
@@ -935,7 +940,7 @@ function draw(){
   const m=ease(seg(p,.44,.70));
   const r=bw.getBoundingClientRect(),pr=pin.getBoundingClientRect();
   const bx=r.left-pr.left,by=r.top-pr.top,bwid=r.width,bh=r.height;
-  const M=[bx+bwid*.5,by+bh*.13];
+  const M=[bx+bwid*.5,by+bh*.042];
   const off=Math.min(W*.36,560);
   const SL=[M[0]-off,-60],SR=[M[0]+off,-60];
   const CL=[M[0]-off*.12,-40],CR=[M[0]+off*.12,-40];
