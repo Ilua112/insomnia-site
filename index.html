@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INSOMNIA — холодный кофе cold brew с натуральным соком</title>
+<meta name="description" content="INSOMNIA iced coffee T:ME — cold brew 24 часа из 100% арабики с натуральным соком, без сахара. 5 вкусов. Где купить в Москве и условия для партнёров.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEEAE3;--cream:#F7F4EF;--ink:#141213;--muted:#6E6862;--line:#D6CFC4;
+  --acc:#9E1B32;--acc-soft:#EBD9D9;
+  --mono:"JetBrains Mono",ui-monospace,monospace;--sans:Montserrat,system-ui,sans-serif;
+  --pad:clamp(20px,4.2vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.kick{font-family:var(--mono);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--acc);transition:color .6s}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:.95}
+h2{font-size:clamp(40px,6.4vw,104px);text-transform:uppercase}
+.lead{font-size:clamp(17px,1.45vw,22px);line-height:1.5;font-weight:500;max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);padding:18px 28px;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;transition:transform .25s,background .5s}
+.btn:hover{transform:translateY(-2px);background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+.btn svg{width:18px;height:18px}
+
+/* label frame, as on the bottle */
+.frame{border:2.5px solid var(--ink);position:relative;background:var(--cream)}
+.frame:after{content:"";position:absolute;inset:6px;border:1.2px solid var(--ink);pointer-events:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s}
+.nav.solid{background:rgba(238,234,227,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;font-weight:900;font-size:24px;letter-spacing:.06em}
+.logo svg{width:.92em;height:.92em;margin:0 .02em}
+.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul a{font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;position:relative}
+.nav ul a:after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--acc);transition:width .3s}
+.nav ul a:hover:after{width:100%}
+.nav .btn{padding:13px 20px;font-size:13px}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:2.5px;background:var(--ink);transition:.3s}
+.burger i:nth-child(1){top:15px}.burger i:nth-child(2){top:26px}
+.menu-open .burger i:nth-child(1){top:20px;transform:rotate(45deg)}
+.menu-open .burger i:nth-child(2){top:20px;transform:rotate(-45deg)}
+
+/* STORY (scroll film) */
+#story{height:560vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--paper)}
+.pin .bgword{position:absolute;top:50%;left:0;white-space:nowrap;font-weight:900;font-size:34vh;letter-spacing:-.05em;color:rgba(20,18,19,.045);transform:translateY(-50%);pointer-events:none;will-change:transform}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.bwrap{position:absolute;left:50%;top:54%;height:76vh;aspect-ratio:574/1229;transform:translate(-50%,-50%);z-index:3;perspective:1400px}
+.bwrap .rot{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.bwrap .face{position:absolute;inset:0;backface-visibility:hidden}
+.bwrap img{width:100%;height:100%;object-fit:contain;display:block}
+.bwrap .photo{filter:drop-shadow(0 40px 44px rgba(20,18,19,.3))}
+.bwrap .empty{filter:drop-shadow(0 30px 40px rgba(20,18,19,.14))}
+.liq{position:absolute;inset:0;-webkit-mask:url(img/mask.png) center/100% 100% no-repeat;mask:url(img/mask.png) center/100% 100% no-repeat}
+.liq .fill{position:absolute;left:-10%;right:-10%;bottom:0;height:0}
+.liq .fill .body{position:absolute;inset:0;background:var(--lg,#3a0910)}
+.liq .fill .swirl{position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.7;background:radial-gradient(40% 30% at 30% 40%,rgba(255,255,255,.35),transparent 70%),radial-gradient(35% 25% at 70% 65%,rgba(255,200,200,.25),transparent 70%);animation:sw 6s ease-in-out infinite alternate}
+@keyframes sw{to{transform:translateY(-6%) scale(1.08)}}
+.liq .wave{position:absolute;left:0;top:-18px;width:200%;height:20px;animation:wv 2.6s linear infinite}
+.liq .wave path{fill:var(--lt,#3a0910)}
+@keyframes wv{to{transform:translateX(-50%)}}
+.glassfx{position:absolute;inset:0;pointer-events:none}
+.cap{position:absolute;z-index:6;pointer-events:none;will-change:opacity,transform}
+.cap .kick{margin-bottom:18px}
+.cap h1{font-size:clamp(40px,6.6vw,118px);text-transform:uppercase}
+.cap h1 em{font-style:normal;color:var(--acc)}
+.cap h3{font-size:clamp(34px,4vw,64px);text-transform:uppercase;line-height:.98;margin:10px 0 16px}
+.cap p{font-size:clamp(16px,1.3vw,20px);line-height:1.5;font-weight:500;max-width:420px}
+.cap .num{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--acc)}
+.c0{left:var(--pad);top:50%;transform:translateY(-50%);max-width:44vw}
+.c1{left:var(--pad);top:30%;max-width:30vw}
+.c2{right:var(--pad);top:30%;max-width:30vw;text-align:right}.c2 p{margin-left:auto}
+.c3{left:var(--pad);top:30%;max-width:30vw}
+.c4{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.c4 .shake{font-weight:900;font-size:clamp(70px,15vw,260px);letter-spacing:-.05em;text-transform:uppercase;line-height:.85;color:var(--acc);opacity:.95}
+.c5{left:var(--pad);top:50%;transform:translateY(-50%);max-width:34vw;pointer-events:auto}
+.c5 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.side{position:absolute;bottom:4vh;height:46vh;z-index:2;opacity:0;will-change:transform,opacity;filter:drop-shadow(0 26px 30px rgba(20,18,19,.25))}
+.side img{height:100%;width:auto}
+.rail{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.rail i{display:block;height:2px;width:18px;background:rgba(20,18,19,.25);transition:width .3s,background .3s}
+.rail i.on{width:44px;background:var(--ink)}
+.hintdown{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:7;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hintdown i{width:22px;height:36px;border:2.5px solid var(--ink);border-radius:12px;position:relative}
+.hintdown i:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;border-radius:2px;background:var(--ink);transform:translateX(-50%);animation:wh 1.6s infinite}
+@keyframes wh{to{top:18px;opacity:0}}
+@media (max-width:900px){
+  .bwrap{height:50vh;top:62%}
+  .c0{top:15vh;transform:none;max-width:none;right:var(--pad)}
+  .c1{top:12vh;max-width:none;right:40%}.c2{top:auto;bottom:6vh;max-width:none;left:40%}
+  .c3{top:12vh;right:var(--pad);max-width:none}
+  .c1 p,.c2 p{font-size:14px}.cap h3{font-size:30px}
+  .c5{top:12vh;transform:none;max-width:none;right:var(--pad)}
+  .c5 h1{font-size:40px!important}.c5 .cta{margin-top:16px}.c5 .btn{padding:13px 18px;font-size:13px}
+  .c0 h1{font-size:44px}
+  .side{height:26vh;bottom:3vh}
+  .rail{display:none}
+}
+
+.glcv{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 40px rgba(20,18,19,.16))}
+#fEmpty.gl-on .liq,#fEmpty.gl-on .glassfx{display:none}
+/* MARQUEE */
+.marq{background:var(--ink);color:var(--cream);overflow:hidden;padding:20px 0;transform:rotate(-1.2deg);margin:40px -20px 0;position:relative;z-index:2}
+.marq .t{display:flex;gap:0;white-space:nowrap;animation:mq 30s linear infinite;width:max-content}
+.marq span{font-weight:900;font-size:clamp(22px,2.6vw,40px);text-transform:uppercase;letter-spacing:-.01em;padding:0 26px;display:flex;align-items:center;gap:52px}
+.marq span:after{content:"";width:16px;height:16px;background:var(--acc);transform:rotate(45deg);transition:background .6s}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{position:relative}
+.sec{padding:clamp(90px,11vw,170px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:clamp(40px,5vw,80px);flex-wrap:wrap}
+.sec-head .kick{margin-bottom:22px}
+
+/* IDEA */
+.idea .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,120px);align-items:start}
+.idea .big{font-size:clamp(28px,3.1vw,50px);font-weight:800;line-height:1.12;letter-spacing:-.025em}
+.idea .big b{color:var(--acc);transition:color .6s}
+.idea p+p{margin-top:18px}
+.idea .txt p{font-size:18px;line-height:1.6;font-weight:500;color:#2c2829}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(60px,7vw,110px);border-top:3px solid var(--ink)}
+.facts>div{padding:30px 24px 0 0}
+.facts>div+div{padding-left:24px;border-left:1.5px solid var(--line)}
+.facts b{display:block;font-size:clamp(48px,5.4vw,92px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.facts span{display:block;margin-top:12px;font-weight:600;font-size:16px;color:var(--muted);line-height:1.4}
+
+/* FLAVORS */
+.flav{background:var(--fl,#F1E3E3);transition:background 1s}
+.flav .inner{display:grid;grid-template-columns:1fr 1.05fr 1fr;align-items:center;gap:30px;min-height:760px}
+.ftabs{display:flex;flex-direction:column;gap:4px}
+.ftabs button{text-align:left;font-weight:900;font-size:clamp(30px,3.6vw,58px);text-transform:uppercase;letter-spacing:-.035em;line-height:1.08;color:rgba(20,18,19,.22);transition:color .4s,transform .4s;display:flex;align-items:center;gap:16px}
+.ftabs button .n{font-family:var(--mono);font-size:12px;letter-spacing:.12em;opacity:0;transition:.3s}
+.ftabs button:hover{color:rgba(20,18,19,.5)}
+.ftabs button.on{color:var(--ink);transform:translateX(8px)}
+.ftabs button.on .n{opacity:1;color:var(--acc)}
+.fbottle{position:relative;height:720px;display:flex;justify-content:center;align-items:flex-end}
+.fbottle .halo{position:absolute;left:50%;top:46%;width:440px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 65%);transform:translate(-50%,-50%)}
+.fbottle img{position:relative;height:100%;width:auto;filter:drop-shadow(0 50px 50px rgba(20,18,19,.3));transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.fbottle img.swap{opacity:0;transform:translateY(24px) scale(.97)}
+.finfo .tag{display:inline-block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;background:var(--ink);color:var(--cream)}
+.finfo h3{font-size:clamp(40px,4.4vw,72px);text-transform:uppercase;margin:22px 0 18px}
+.finfo p{font-size:18px;line-height:1.55;font-weight:500}
+.finfo .notes{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.finfo .notes span{border:2px solid var(--ink);padding:8px 12px;font-weight:700;font-size:14px}
+.finfo .fx{transition:opacity .35s,transform .45s}
+.finfo .fx.swap{opacity:0;transform:translateY(12px)}
+
+/* PROCESS */
+.proc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.proc .frame{padding:40px 36px 36px;transition:transform .4s}
+.proc .frame:hover{transform:translateY(-6px)}
+.proc .ic{width:64px;height:64px;margin-bottom:34px}
+.proc h3{font-size:30px;text-transform:uppercase;margin-bottom:16px}
+.proc p{font-size:17px;line-height:1.55;font-weight:500;color:#3a3536}
+.timeline{margin-top:24px;background:var(--ink);color:var(--cream);padding:clamp(34px,4vw,60px);display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,5vw,90px);align-items:center}
+.timeline .h{font-size:clamp(70px,10vw,170px);font-weight:900;letter-spacing:-.05em;line-height:.85}
+.timeline .h small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:#E8516A;margin-top:14px}
+.bar{height:10px;background:rgba(247,244,239,.14);position:relative;overflow:hidden;margin:26px 0 16px}
+.bar i{position:absolute;inset:0;background:linear-gradient(90deg,#E8516A,var(--acc));transform:scaleX(0);transform-origin:left;transition:transform 2.4s cubic-bezier(.3,.6,.2,1)}
+.timeline.in .bar i{transform:scaleX(1)}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.1em;opacity:.7}
+.timeline p{font-size:18px;line-height:1.55;opacity:.85;max-width:720px}
+
+/* COMPOSITION */
+.comp{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,110px);align-items:center}
+.eq{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:36px 0}
+.eq .c{width:108px;height:108px;border-radius:50%;border:2.5px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:15px;line-height:1.15;background:var(--cream)}
+.eq .c small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:4px}
+.eq .op{font-size:40px;font-weight:900}
+.eq .c.no{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.eq .c.no small{color:#E8516A}
+.vit{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.vit .frame{padding:30px}
+.vit .mono{color:var(--muted);margin-bottom:18px;display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills b{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.diam{display:grid;grid-template-columns:repeat(2,58px);gap:6px}
+.diam b{width:58px;height:58px;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.serve{grid-column:1/-1;display:flex;gap:22px;align-items:center}
+.serve svg{width:120px;flex:none}
+.serve p{font-size:17px;line-height:1.5;font-weight:500}
+
+/* WHERE */
+.where{background:var(--ink);color:var(--cream)}
+.where .kick{color:#E8516A}
+.where .lead{color:rgba(247,244,239,.75)}
+.wgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,90px);align-items:start}
+.mapbox{position:sticky;top:110px;aspect-ratio:1/1;background:#1d1a1b;border:1.5px solid rgba(247,244,239,.16);overflow:hidden}
+.mapbox svg{width:100%;height:100%}
+.mapbox .pin{cursor:pointer}
+.mapbox .pin circle{transition:r .3s,fill .3s}
+.mapbox .pin.on circle.b{fill:#E8516A}
+.mapbox .lbl{position:absolute;left:20px;bottom:20px;right:20px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.12em;opacity:.55}
+.plist{list-style:none;border-top:1.5px solid rgba(247,244,239,.2)}
+.plist li{border-bottom:1.5px solid rgba(247,244,239,.12)}
+.plist a{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:16px;padding:20px 6px;transition:background .3s,padding .3s}
+.plist a:hover,.plist li.on a{background:rgba(247,244,239,.06);padding-left:16px}
+.plist .no{width:40px;height:40px;border-radius:50%;background:var(--cream);color:var(--ink);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.plist li.on .no{background:#E8516A;color:var(--cream)}
+.plist b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em}
+.plist span{display:block;font-size:15px;opacity:.6;margin-top:4px;font-weight:500}
+.plist .go{font-family:var(--mono);font-size:11px;letter-spacing:.12em;opacity:.5;white-space:nowrap}
+.online{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 28px;border:2px solid var(--cream)}
+.online b{font-size:26px;font-weight:900}
+.online span{display:block;opacity:.65;font-size:15px;margin-top:4px}
+
+/* PARTNERS */
+.part .why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:24px}
+.part .why .frame{padding:30px 26px 28px}
+.part .why .n{font-family:var(--mono);font-weight:700;color:var(--acc);font-size:13px;letter-spacing:.12em}
+.part .why h3{font-size:23px;letter-spacing:-.02em;line-height:1.12;margin:18px 0 12px}
+.part .why p{font-size:15.5px;line-height:1.5;font-weight:500;color:#3a3536}
+.prices{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}
+.ptab{background:var(--cream);border:2.5px solid var(--ink);padding:34px}
+.ptab .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;gap:20px;flex-wrap:wrap}
+.ptab h3{font-size:32px;text-transform:uppercase}
+.ptab table{width:100%;border-collapse:collapse}
+.ptab th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 8px;border-bottom:2.5px solid var(--ink)}
+.ptab td{padding:15px 8px;border-bottom:1.2px solid var(--line);font-size:17px;font-weight:600}
+.ptab td.p{font-weight:900;font-size:22px}
+.ptab td.s{color:var(--acc);font-weight:800}
+.ptab tr:hover td{background:rgba(158,27,50,.05)}
+.ptab tr.hi td{background:var(--ink);color:var(--cream)}
+.ptab tr.hi td.s{color:#E8516A}
+.calc{margin-top:22px;padding-top:22px;border-top:2.5px solid var(--ink);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.calc label{font-weight:700;font-size:15px}
+.calc input[type=range]{width:100%;accent-color:var(--acc);margin-top:12px}
+.calc .out{text-align:right}
+.calc .out b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em}
+.calc .out span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.terms{background:var(--ink);color:var(--cream);padding:34px;display:flex;flex-direction:column}
+.terms h3{font-size:32px;text-transform:uppercase;margin-bottom:22px}
+.terms ul{list-style:none;flex:1}
+.terms li{display:flex;gap:16px;padding:14px 0;border-bottom:1.2px solid rgba(247,244,239,.14);font-size:16.5px;font-weight:500;line-height:1.4}
+.terms li b{font-family:var(--mono);color:#E8516A;font-size:12px;letter-spacing:.1em;min-width:28px;padding-top:3px}
+.cz{display:flex;align-items:center;gap:14px;margin-top:24px;padding:16px;border:1.5px solid rgba(247,244,239,.3)}
+.cz svg{width:44px;height:44px;flex:none}
+.cz span{font-size:14px;line-height:1.4;opacity:.85}
+
+/* FORM */
+.join{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,90px);margin-top:clamp(70px,8vw,130px);align-items:start}
+.join h2{font-size:clamp(40px,5.2vw,86px)}
+.join .steps{margin-top:40px;border-top:2.5px solid var(--ink)}
+.join .steps div{display:grid;grid-template-columns:56px 1fr;padding:18px 0;border-bottom:1.2px solid var(--line)}
+.join .steps b{font-size:28px;font-weight:900;color:var(--acc)}
+.join .steps p{font-size:17px;font-weight:600;line-height:1.4;padding-top:4px}
+form.frame{padding:clamp(28px,3vw,46px)}
+.fld{margin-bottom:22px}
+.fld>label{display:block;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.fld input,.fld textarea{width:100%;border:0;border-bottom:2.5px solid var(--ink);background:transparent;font:600 19px var(--sans);padding:10px 0;outline:none;color:var(--ink);transition:border-color .3s}
+.fld input:focus,.fld textarea:focus{border-color:var(--acc)}
+.fld textarea{resize:vertical;min-height:70px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:2px solid var(--ink);padding:10px 15px;font-weight:700;font-size:15px;transition:.25s}
+.chips input:checked+span{background:var(--ink);color:var(--cream)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+form .btn{width:100%;justify-content:center;margin-top:8px;padding:22px}
+.fnote{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.45}
+.ok{display:none;text-align:center;padding:60px 20px}
+.ok b{display:block;font-size:40px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;margin:18px 0 10px}
+form.sent .fields{display:none} form.sent .ok{display:block}
+
+/* DOCS */
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.doc{padding:30px 26px;display:flex;flex-direction:column;min-height:270px;transition:transform .35s}
+.doc:hover{transform:translateY(-6px)}
+.doc svg{width:46px;height:46px;margin-bottom:auto}
+.doc h3{font-size:22px;letter-spacing:-.02em;line-height:1.15;margin:30px 0 10px}
+.doc p{font-size:15px;line-height:1.45;color:var(--muted);font-weight:500}
+.doc .dl{margin-top:20px;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;border-top:1.2px solid var(--line);padding-top:14px}
+.doc .dl i{font-style:normal;color:var(--acc)}
+
+/* FAQ */
+.faq{max-width:1040px}
+.faq details{border-bottom:1.5px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px 0;font-size:clamp(20px,1.9vw,28px);font-weight:800;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:34px;height:34px;flex:none;border:2.5px solid var(--ink);border-radius:50%;position:relative;transition:transform .35s,background .3s}
+.faq summary i:before,.faq summary i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.faq summary i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--acc-soft)}
+.faq details p{padding:0 60px 28px 0;font-size:17px;line-height:1.6;font-weight:500;color:#3a3536}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 40px;overflow:hidden}
+.fbig{font-weight:900;font-size:clamp(70px,16.5vw,290px);letter-spacing:-.05em;line-height:.8;display:flex;align-items:center;white-space:nowrap}
+.fbig svg{width:.86em;height:.86em;margin:0 .01em}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-top:70px;padding-top:34px;border-top:1.5px solid rgba(247,244,239,.18)}
+.fcols h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#E8516A;margin-bottom:16px;font-weight:700}
+.fcols a,.fcols p{display:block;font-size:16px;font-weight:600;line-height:1.9;opacity:.85}
+.fcols a:hover{opacity:1;color:#E8516A}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;font-size:13px;opacity:.5;line-height:1.6}
+
+/* responsive */
+@media (max-width:1100px){
+  .nav ul,.nav .btn{display:none}
+  .burger{display:block}
+  .menu-open .nav ul{display:flex;position:fixed;inset:76px 0 0 0;background:var(--paper);flex-direction:column;padding:40px var(--pad);gap:26px}
+  .menu-open .nav ul a{font-size:30px;font-weight:900}
+  .flav .inner{grid-template-columns:1fr;min-height:0;padding:20px 0}
+  .ftabs{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+  .ftabs button{font-size:28px}.ftabs button .n{display:none}
+  .fbottle{height:520px}
+  .idea .grid,.comp,.wgrid,.prices,.join{grid-template-columns:1fr}
+  .proc,.part .why,.docs{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr 1fr}.facts>div:nth-child(3){border-left:0;padding-left:0}
+  .mapbox{position:relative;top:0}
+  .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .ptab{padding:22px 18px}.ptab th:nth-child(3),.ptab td:nth-child(3){display:none}.ptab td{font-size:15px}.ptab td.p{font-size:19px}
+  .calc{grid-template-columns:1fr}.calc .out{text-align:left}
+  .eq .c{width:84px;height:84px;font-size:13px}.eq{gap:10px}.eq .op{font-size:28px}
+  .terms{padding:26px 22px}
+  .proc,.part .why,.docs,.vit,.row2{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .plist a{grid-template-columns:44px 1fr}.plist .go{display:none}
+  .faq details p{padding-right:0}
+  .online{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="bean" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="34" ry="46" transform="rotate(32 50 50)" fill="currentColor"/><path d="M28 82 C44 64 40 42 56 30 C64 24 70 22 74 18" stroke="var(--bean-cut,#EEEAE3)" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="INSOMNIA">INS<svg><use href="#bean"/></svg>MNIA</a>
+    <ul id="menu">
+      <li><a href="#flavors">Вкусы</a></li>
+      <li><a href="#process">Как мы делаем</a></li>
+      <li><a href="#where">Где купить</a></li>
+      <li><a href="#partners">Партнёрам</a></li>
+      <li><a href="#docs">Документы</a></li>
+    </ul>
+    <a href="#join" class="btn">Стать партнёром</a>
+    <button class="burger" id="burger" aria-label="Меню"><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- STORY: scroll film -->
+<section id="story">
+  <div class="pin" id="pin">
+    <div class="bgword" id="bgword">COLD BREW · 24 HOURS · NO SUGAR · COLD BREW · 24 HOURS ·</div>
+    <div class="side" id="sL1"><img src="img/2-cherry.webp" alt=""></div>
+    <div class="side" id="sL2"><img src="img/3-raspberry.webp" alt=""></div>
+    <div class="side" id="sR1"><img src="img/4-currant.webp" alt=""></div>
+    <div class="side" id="sR2"><img src="img/5-blackberry.webp" alt=""></div>
+    <div class="bwrap" id="bwrap">
+      <div class="rot" id="rot">
+        <div class="face" id="fPhoto"><img class="photo" src="img/1-pomegranate.webp" alt="INSOMNIA гранат"></div>
+        <div class="face" id="fEmpty" style="transform:rotateY(180deg)">
+          <div class="liq"><div class="fill" id="fill"><div class="body"></div><div class="swirl"></div><svg class="wave" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 T250 10 T300 10 T350 10 T400 10 V20 H0z"/></svg></div></div>
+          <img class="glassfx empty" src="img/glass.png" alt="">
+        </div>
+      </div>
+    </div>
+    <canvas id="fx"></canvas>
+
+    <div class="cap c0" id="c0">
+      <div class="kick">Iced coffee T:ME · cold brew</div>
+      <h1>Холодный<br>кофе.<br><em>Натуральный<br>сок.</em></h1>
+    </div>
+    <div class="cap c1" id="c1"><span class="num">01 · Кофе</span><h3>Арабика.<br>24 часа.</h3><p>100% арабика, которая медленно отдаёт вкус в холодной воде. Мягко, без горечи.</p></div>
+    <div class="cap c2" id="c2"><span class="num">02 · Сок</span><h3>Только<br>ягоды.</h3><p>Натуральный сок: гранат, вишня, малина, чёрная смородина, ежевика.</p></div>
+    <div class="cap c3" id="c3"><span class="num">03 · Вместе</span><h3>Ноль сахара.</h3><p>Без сахара и подсластителей. Только кофе, вода и сок — и ничего лишнего.</p></div>
+    <div class="cap c4" id="c4"><div class="shake">Shake<br>it up</div></div>
+    <div class="cap c5" id="c5">
+      <div class="kick">INSOMNIA · 250 мл · стекло</div>
+      <h1 style="font-size:clamp(44px,5.6vw,100px)">Бодрит.<br>Освежает.<br><em>Без сахара.</em></h1>
+      <div class="cta"><a href="#where" class="btn">Где купить</a><a href="#partners" class="btn ghost">Для бизнеса</a></div>
+    </div>
+    <div class="rail" id="rail"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hintdown mono" id="hint"><i></i>Листайте</div>
+  </div>
+</section>
+
+<div class="marq"><div class="t" id="marq"></div></div>
+
+<!-- IDEA -->
+<section class="sec idea">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <div class="kick" style="margin-bottom:26px">Идея напитка</div>
+        <p class="big">Не просто холодный кофе. <b>Тонко выстроенный процесс</b> — от помола зерна до баланса натуральных ингредиентов.</p>
+      </div>
+      <div class="txt rv d2">
+        <p>Мы холодно экстрагируем арабику 24 часа. Так кофе отдаёт вкус и аромат, но остаётся мягким: без горечи и кислой резкости, которые бывают у горячей заварки.</p>
+        <p>Потом добавляем натуральный концентрированный сок — гранат, вишню, малину, чёрную смородину или ежевику. Получается напиток, который бодрит, освежает и не требует сахара.</p>
+        <p>Каждую бутылку разливаем в стекло: оно сохраняет чистоту вкуса и не пропускает посторонних запахов.</p>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="rv"><b data-count="24">0</b><span>часа холодной экстракции</span></div>
+      <div class="rv d1"><b data-count="100" data-suf="%">0</b><span>арабика, отборное зерно</span></div>
+      <div class="rv d2"><b data-count="0">0</b><span>граммов добавленного сахара</span></div>
+      <div class="rv d3"><b data-count="5">0</b><span>вкусов с натуральным соком</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAVORS -->
+<section class="flav sec" id="flavors" style="padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(70px,8vw,120px)">
+  <div class="wrap">
+    <div class="kick rv" style="margin-bottom:10px">Пять вкусов</div>
+    <div class="inner">
+      <div class="ftabs" id="ftabs"></div>
+      <div class="fbottle"><div class="halo"></div><img id="fImg" src="img/1-pomegranate.webp" alt=""></div>
+      <div class="finfo">
+        <div class="fx" id="fx">
+          <span class="tag" id="fTag">01 / 05</span>
+          <h3 id="fName">Гранат</h3>
+          <p id="fDesc"></p>
+          <div class="notes" id="fNotes"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="kick">Философия приготовления</div><h2>Как мы<br>делаем</h2></div>
+      <p class="lead rv d2">Производственный процесс продуман до мелочей: минимум контакта зерна с кислородом, никакого металла в контакте с напитком, только стекло на каждом этапе.</p>
+    </div>
+    <div class="proc">
+      <div class="frame rv"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><rect x="14" y="26" width="36" height="30" rx="2"/><path d="M20 26V14h24v12M32 6v8M24 40h16"/></svg><h3>Идеальный помол</h3><p>Помол подбираем под холодную экстракцию: зерно отдаёт вкус медленно и ровно, без лишней горечи.</p></div>
+      <div class="frame rv d1"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M32 6C32 6 14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6z"/><path d="M24 42a8 8 0 0 0 8 8"/></svg><h3>Чистота процесса</h3><p>Мягкая бутилированная вода, стеклянная тара на каждом этапе, никакого соприкосновения с металлом.</p></div>
+      <div class="frame rv d2"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M32 56V28M32 28c0-12 10-20 22-20 0 12-10 20-22 20zM32 36C32 26 24 18 12 18c0 10 8 18 20 18z"/></svg><h3>Натуральные ингредиенты</h3><p>Только кофе, вода и натуральный концентрированный сок. Без сахара, подсластителей и заменителей.</p></div>
+    </div>
+    <div class="timeline rv" id="tl">
+      <div class="h">24<small>часа</small></div>
+      <div>
+        <p>Столько настаивается кофе в холодной воде. Медленная экстракция раскрывает вкус зерна и даёт мягкую, долгую бодрость.</p>
+        <div class="bar"><i></i></div>
+        <div class="ticks"><span>00:00 · помол</span><span>12:00</span><span>24:00 · фильтрация и сок</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPOSITION -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap comp">
+    <div class="rv">
+      <div class="kick" style="margin-bottom:22px">Вкус без компромиссов</div>
+      <h2 style="font-size:clamp(40px,5.4vw,90px)">Три ингредиента.<br>Ноль сахара.</h2>
+      <div class="eq">
+        <div class="c">Кофе<small>арабика</small></div><span class="op">+</span>
+        <div class="c">Вода<small>мягкая</small></div><span class="op">+</span>
+        <div class="c">Сок<small>натуральный</small></div><span class="op">=</span>
+        <div class="c no">Сахар<small>0 г</small></div>
+      </div>
+      <p class="lead">Основа напитка — мягкая бутилированная вода, отборное зерно и натуральный концентрированный сок. Ничего лишнего, поэтому вкус чистый и честный.</p>
+    </div>
+    <div class="vit rv d2">
+      <div class="frame"><span class="mono">Витамины</span><div class="pills"><b>A</b><b>B1</b><b>B2</b><b>B6</b><b>B12</b><b>C</b><b>E</b><b>K</b><b>PP</b></div></div>
+      <div class="frame"><span class="mono">Минералы</span><div class="diam"><b>Ca</b><b>Mg</b><b>P</b><b>Fe</b></div></div>
+      <div class="frame serve"><svg viewBox="0 0 120 70" fill="currentColor"><rect x="4" y="16" width="20" height="50" rx="3"/><rect x="9" y="6" width="10" height="12"/><rect x="30" y="16" width="20" height="50" rx="3"/><rect x="35" y="6" width="10" height="12"/><path d="M60 40h12M66 34v12" stroke="currentColor" stroke-width="4"/><rect x="80" y="38" width="16" height="16" rx="2" transform="rotate(-12 88 46)"/><rect x="96" y="26" width="16" height="16" rx="2" transform="rotate(10 104 34)"/><rect x="98" y="48" width="16" height="16" rx="2"/></svg><div><span class="mono" style="color:var(--muted)">Perfect with</span><p style="margin-top:8px">Пейте охлаждённым, со льдом. Встряхните бутылку перед открытием — <b>shake it up</b>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE -->
+<section class="sec where" id="where">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="kick">Где купить</div><h2>Места<br>в Москве</h2></div>
+      <p class="lead rv d2">Кофейни, рестораны и лаунжи, где INSOMNIA уже стоит в холодильнике. Нажмите на точку — откроем её на Яндекс Картах.</p>
+    </div>
+    <div class="wgrid">
+      <div class="mapbox rv" id="map">
+        <svg viewBox="0 0 600 600" id="mapsvg">
+          <g fill="none" stroke="rgba(247,244,239,.10)" stroke-width="1.5">
+            <circle cx="330" cy="290" r="250"/><circle cx="330" cy="290" r="150"/><circle cx="350" cy="250" r="70"/>
+            <path d="M40 260 Q180 240 330 290 T600 330"/><path d="M200 40 Q260 200 330 290 T420 580"/><path d="M60 470 Q220 380 330 290 T560 90"/>
+          </g>
+          <path d="M120 300 C180 250 230 320 280 290 C330 260 340 330 400 320 C450 310 470 360 540 340" fill="none" stroke="rgba(232,81,106,.35)" stroke-width="5" stroke-linecap="round"/>
+          <g id="pins"></g>
+        </svg>
+        <div class="lbl"><span>МОСКВА</span><span>13 ТОЧЕК</span></div>
+      </div>
+      <div>
+        <ul class="plist" id="plist"></ul>
+        <div class="online rv"><div><b>Ecomarket</b><span>ecomarket.ru — заказ с доставкой по всей Москве</span></div><a class="btn" style="background:var(--cream);color:var(--ink)" href="https://ecomarket.ru" target="_blank" rel="noopener">Заказать онлайн</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="sec part" id="partners">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="kick">Партнёрам</div><h2>INSOMNIA<br>в вашем меню</h2></div>
+      <p class="lead rv d2">Для кофеен, ресторанов, магазинов, фитнес-клубов, офисов и дистрибьюторов. Чем больше объём — тем ниже цена за бутылку.</p>
+    </div>
+    <div class="why">
+      <div class="frame rv"><span class="n">01</span><h3>Готовый продукт без хлопот</h3><p>Не нужно варить, разливать и держать бариста — открыл холодильник и продал.</p></div>
+      <div class="frame rv d1"><span class="n">02</span><h3>Узнаваемая бутылка</h3><p>Стеклянная фляжка и пять ярких вкусов на полке сами привлекают внимание.</p></div>
+      <div class="frame rv d2"><span class="n">03</span><h3>Хорошая наценка</h3><p>Оптовая цена от 180 ₽ за бутылку. Розничную цену вы определяете сами.</p></div>
+      <div class="frame rv d3"><span class="n">04</span><h3>Всё по документам</h3><p>Маркировка «Честный знак», ЭДО через Контур.Диадок, декларации — работаем официально.</p></div>
+    </div>
+    <div class="prices">
+      <div class="ptab rv">
+        <div class="top"><h3>Оптовые цены</h3><span class="mono" style="color:var(--muted)">Короб = 24 бутылки</span></div>
+        <table>
+          <thead><tr><th>Объём заказа</th><th>За бутылку</th><th>За короб</th><th>Экономия</th></tr></thead>
+          <tbody id="ptb"></tbody>
+        </table>
+        <div class="calc">
+          <div><label for="boxes">Сколько коробов берёте: <b id="bx">10</b> (<span id="bt">240</span> бутылок)</label><input type="range" id="boxes" min="10" max="450" step="1" value="10"></div>
+          <div class="out"><b id="sum">60 000 ₽</b><span id="per">250 ₽ / БУТЫЛКА</span></div>
+        </div>
+      </div>
+      <div class="terms rv d2">
+        <h3>Условия</h3>
+        <ul>
+          <li><b>01</b>Минимальная партия — 10 коробов, отгрузка полными коробами по 24 бутылки</li>
+          <li><b>02</b>Срок изготовления под заказ — 5–7 рабочих дней</li>
+          <li><b>03</b>Цена определяется объёмом одного заказа и действует на всю партию</li>
+          <li><b>04</b>Документы через ЭДО, маркировка «Честный знак»</li>
+          <li><b>05</b>Материалы для полки и фото для ваших соцсетей — бесплатно</li>
+        </ul>
+        <div class="cz"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M6 16V6h10M32 6h10v10M42 32v10H32M16 42H6V32"/><path d="M15 24l7 7 12-14"/></svg><span>Напиток есть в системе «Честный знак» — национальной системе цифровой маркировки товаров.</span></div>
+      </div>
+    </div>
+
+    <div class="join" id="join">
+      <div class="rv">
+        <div class="kick" style="margin-bottom:22px">Заявка на партнёрство</div>
+        <h2>Подключиться<br>за 3 шага</h2>
+        <div class="steps">
+          <div><b>1</b><p>Оставляете заявку — это минута</p></div>
+          <div><b>2</b><p>Связываемся в течение рабочего дня, присылаем условия и дегустационный набор</p></div>
+          <div><b>3</b><p>Первая поставка через 5–7 рабочих дней</p></div>
+        </div>
+        <p style="margin-top:30px;font-size:17px;font-weight:600">Или напишите сразу:<br><a href="tel:+79269190171" style="font-size:24px;font-weight:900">+7 926 919-01-71</a><br><a href="mailto:drink.insomnia@bk.ru" style="color:var(--acc)">drink.insomnia@bk.ru</a></p>
+      </div>
+      <form class="frame rv d2" id="form" novalidate>
+        <div class="fields">
+          <div class="fld"><label>Кто вы</label>
+            <div class="chips" id="types"></div>
+          </div>
+          <div class="row2">
+            <div class="fld"><label for="f1">Имя</label><input id="f1" name="name" required autocomplete="name"></div>
+            <div class="fld"><label for="f2">Заведение / компания</label><input id="f2" name="place"></div>
+          </div>
+          <div class="row2">
+            <div class="fld"><label for="f3">Город</label><input id="f3" name="city" value="Москва"></div>
+            <div class="fld"><label for="f4">Телефон или Telegram</label><input id="f4" name="contact" required></div>
+          </div>
+          <div class="fld"><label for="f5">Комментарий</label><textarea id="f5" name="msg" placeholder="Сколько коробов в месяц, какие вкусы интересны"></textarea></div>
+          <button class="btn" type="submit">Отправить заявку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="fnote">Нажимая кнопку, вы соглашаетесь на обработку персональных данных для ответа на заявку.</p>
+        </div>
+        <div class="ok"><svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="4" style="margin:0 auto"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-18"/></svg><b>Заявка готова</b><p>Мы откроем письмо с вашей заявкой — отправьте его, и мы свяжемся в течение рабочего дня.</p></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- DOCS -->
+<section class="sec" id="docs" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><div class="kick">Открыто</div><h2>Документы</h2></div>
+      <p class="lead rv d2">Нам нечего скрывать. Документы на продукцию доступны покупателям, партнёрам и закупщикам сетей.</p>
+    </div>
+    <div class="docs">
+      <div class="frame doc rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 4h20l8 8v32H10z"/><path d="M30 4v8h8M17 24h14M17 31h14M17 38h8"/></svg><h3>Декларация о соответствии</h3><p>ТР ТС 021/2011 и 022/2011</p><div class="dl"><span>PDF</span><i>скоро</i></div></div>
+      <div class="frame doc rv d1"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="8" y="6" width="32" height="38"/><path d="M14 16h20M14 24h20M14 32h12"/></svg><h3>Состав и пищевая ценность</h3><p>Для каждого из пяти вкусов</p><div class="dl"><span>PDF</span><i>скоро</i></div></div>
+      <div class="frame doc rv d2"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M6 16V6h10M32 6h10v10M42 32v10H32M16 42H6V32"/><path d="M15 24l7 7 12-14"/></svg><h3>«Честный знак»</h3><p>Маркировка каждой бутылки</p><div class="dl"><span>Инфо</span><i>скоро</i></div></div>
+      <div class="frame doc rv d3"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="6" y="10" width="36" height="28" rx="2"/><path d="M6 18h36M12 28h10"/></svg><h3>Карточка предприятия</h3><p>Реквизиты для договора и ЭДО</p><div class="dl"><span>DOCX</span><i>скоро</i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div class="rv"><div class="kick">Вопросы</div><h2>Коротко<br>о главном</h2></div></div>
+    <div class="faq rv">
+      <details><summary>Чем cold brew отличается от обычного кофе со льдом?<i></i></summary><p>Обычный кофе со льдом — это горячая заварка, которую охладили. Cold brew с самого начала готовится в холодной воде и настаивается 24 часа. Вкус получается мягче, без горечи и резкой кислотности.</p></details>
+      <details><summary>Есть ли в напитке сахар?<i></i></summary><p>Нет. Мы не добавляем сахар, подсластители и заменители. Сладость и кислинка — только от натурального сока.</p></details>
+      <details><summary>Сколько хранится бутылка и как её хранить?<i></i></summary><p>Храните в холодильнике и встряхните перед открытием. Срок годности указан на этикетке каждой бутылки.</p></details>
+      <details><summary>Можно ли заказать для себя, а не для заведения?<i></i></summary><p>Да — через Ecomarket с доставкой по Москве или в любой из точек на карте.</p></details>
+      <details><summary>Какая минимальная партия для заведения?<i></i></summary><p>10 коробов по 24 бутылки. Цена за бутылку зависит от объёма заказа — смотрите шкалу в разделе для партнёров.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fbig" style="--bean-cut:#141213">INS<svg><use href="#bean"/></svg>MNIA</div>
+    <div class="fcols">
+      <div><h4>Iced coffee T:ME</h4><p style="opacity:.6;font-weight:500;line-height:1.6;max-width:340px">Cold brew 24 часа из 100% арабики с натуральным соком. Без сахара. Сделано в Даймохк.</p></div>
+      <div><h4>Навигация</h4><a href="#flavors">Вкусы</a><a href="#where">Где купить</a><a href="#partners">Партнёрам</a><a href="#docs">Документы</a></div>
+      <div><h4>Соцсети</h4><a href="#">Telegram</a><a href="#">VK</a><a href="#">YouTube</a><a href="#">Rutube</a></div>
+      <div><h4>Контакты</h4><a href="tel:+79269190171">+7 926 919-01-71</a><a href="mailto:drink.insomnia@bk.ru">drink.insomnia@bk.ru</a></div>
+    </div>
+    <div class="legal"><span>© 2026 INSOMNIA · ИП Габарова Р. А., ИНН 201503529422</span><span>Содержит кофеин.</span></div>
+  </div>
+</footer>
+
+<script src="img/tex.js"></script>
+<script>
+const FL=[
+ {k:'Гранат',img:'1-pomegranate',c:'#9E1B32',bg:'#F2E2E2',d:'Терпкий и яркий. Гранатовая кислинка подчёркивает глубину кофе и делает вкус собранным и свежим.',n:['терпкость','яркая кислинка','бестселлер']},
+ {k:'Вишня',img:'2-cherry',c:'#86132A',bg:'#F1DFE0',d:'Сочная спелая вишня и плотный кофейный вкус. Самое «десертное» сочетание в линейке — при этом без грамма сахара.',n:['спелая ягода','плотный вкус','мягкое послевкусие']},
+ {k:'Малина',img:'3-raspberry',c:'#B3284E',bg:'#F4E1E6',d:'Лёгкая и летняя. Малина делает cold brew нежнее и ароматнее — хороший первый вкус для знакомства.',n:['аромат','лёгкость','для знакомства']},
+ {k:'Смородина',img:'4-currant',c:'#4A1A44',bg:'#E9DFE6',d:'Чёрная смородина с характером: насыщенная, чуть пряная ягода и долгий кофейный финал.',n:['насыщенность','пряная ягода','долгий финал']},
+ {k:'Ежевика',img:'5-blackberry',c:'#2F1D3A',bg:'#E4E0E9',d:'Глубокая тёмная ягода и бархатная текстура. Для тех, кто любит вкус посерьёзнее.',n:['глубина','бархатная текстура','тёмная ягода']}
+];
+const PTS=[
+ ['CAPO','ул. Арбат, 10 (−1 этаж)',395,255],['Року Кибер Лаунж','Долгоруковская ул., 40',408,170],['Кофейный островок','ТЦ «Вегас», Немчиновка (−1 этаж)',62,330],['Эстен','ул. Гжатская, 5к8',152,352],
+ ['KEIDJ, Dezora','Винницкая ул., 8, корп. 4',222,402],['ULLU','Мичуринский просп., 22, к. 1',262,402],['Манч бургеры','Мичуринский просп., 26',242,428],['Культ Турки','Ленинский просп., 81/2',322,452],
+ ['MANI bubble tea','ТЦ «Ривьера» (3 этаж)',512,392],['Дирхам','просп. Вернадского, 105к1',232,512],['MANI Bubble tea','ТЦ «Columbus» (3 этаж)',432,552],['MANI Bubble tea','ТЦ «ЦДМ» (6 этаж)',442,222],['Tüka','Можайское ш., 2',172,312]
+];
+const PR=[['до 1 000 шт.',250],['1 000–1 999 шт.',230],['2 000–3 499 шт.',210],['3 500–4 999 шт.',200],['5 000–9 999 шт.',190],['от 10 000 шт.',180]];
+const TYPES=['Кофейня','Ресторан / кафе','Магазин','Фитнес','Офис','Дистрибьютор','Другое'];
+const $=s=>document.querySelector(s);
+const root=document.documentElement;
+const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
+
+// accent per flavor
+function accent(i){root.style.setProperty('--acc',FL[i].c);root.style.setProperty('--acc-soft',FL[i].bg)}
+
+
+
+// marquee
+const mq=['Cold brew 24 часа','Натуральный сок','Без сахара','100% арабика','Shake it up','Гранат','Вишня','Малина','Смородина','Ежевика'];
+$('#marq').innerHTML=[...mq,...mq].map(t=>`<span>${t}</span>`).join('');
+
+// FLAVORS
+const ft=$('#ftabs');
+FL.forEach((f,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="n">0${i+1}</span>${f.k}`;b.onclick=()=>flav(i);ft.appendChild(b)});
+FL.forEach(f=>{const im=new Image();im.src='img/'+f.img+'.webp'});
+let fi=-1;
+function flav(i){
+  if(i===fi)return;fi=i;const f=FL[i];
+  [...ft.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  $('#flavors').style.setProperty('--fl',f.bg);
+  const im=$('#fImg'),fx=$('#fx');im.classList.add('swap');fx.classList.add('swap');
+  setTimeout(()=>{im.src='img/'+f.img+'.webp';im.alt='INSOMNIA '+f.k;$('#fName').textContent=f.k;$('#fDesc').textContent=f.d;$('#fTag').textContent=`0${i+1} / 05`;
+    $('#fNotes').innerHTML=f.n.map(n=>`<span>${n}</span>`).join('');im.classList.remove('swap');fx.classList.remove('swap')},320);
+  accent(i);
+}
+flav(0);
+
+// WHERE
+const pl=$('#plist'),pins=$('#pins');
+PTS.forEach((p,i)=>{
+  const url='https://yandex.ru/maps/?text='+encodeURIComponent('Москва, '+p[0]+', '+p[1]);
+  const li=document.createElement('li');li.className='rv';
+  li.innerHTML=`<a href="${url}" target="_blank" rel="noopener"><span class="no">${i+1}</span><div><b>${p[0]}</b><span>${p[1]}</span></div><span class="go">НА КАРТЕ →</span></a>`;
+  pl.appendChild(li);
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pin');
+  g.innerHTML=`<circle class="p" cx="${p[2]}" cy="${p[3]}" r="22" fill="rgba(232,81,106,.18)"><animate attributeName="r" values="14;26;14" dur="${2.4+i%4*.4}s" repeatCount="indefinite"/></circle><circle class="b" cx="${p[2]}" cy="${p[3]}" r="13" fill="#F7F4EF"/><text x="${p[2]}" y="${p[3]+4.5}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="12" fill="#141213">${i+1}</text>`;
+  g.onclick=()=>window.open(url,'_blank','noopener');
+  const on=v=>{g.classList.toggle('on',v);li.classList.toggle('on',v)};
+  g.onmouseenter=()=>on(true);g.onmouseleave=()=>on(false);li.onmouseenter=()=>on(true);li.onmouseleave=()=>on(false);
+  pins.appendChild(g);
+});
+
+// PRICES
+$('#ptb').innerHTML=PR.map((r,i)=>`<tr data-i="${i}"><td>${r[0]}</td><td class="p">${r[1]} ₽</td><td>${fmt(r[1]*24)} ₽</td><td class="s">${i?'−'+Math.round((1-r[1]/250)*100)+'%':'—'}</td></tr>`).join('');
+function price(n){return n>=10000?180:n>=5000?190:n>=3500?200:n>=2000?210:n>=1000?230:250}
+function calc(){const b=+$('#boxes').value,n=b*24,p=price(n);$('#bx').textContent=b;$('#bt').textContent=fmt(n);$('#sum').textContent=fmt(n*p)+' ₽';$('#per').textContent=p+' ₽ / БУТЫЛКА';
+  const idx=PR.findIndex(r=>r[1]===p);[...$('#ptb').children].forEach((tr,j)=>tr.classList.toggle('hi',j===idx))}
+$('#boxes').oninput=calc;calc();
+
+// FORM
+$('#types').innerHTML=TYPES.map((t,i)=>`<label><input type="radio" name="type" value="${t}" ${i?'':'checked'}><span>${t}</span></label>`).join('');
+$('#form').onsubmit=e=>{
+  e.preventDefault();const f=e.target;
+  if(!f.name.value.trim()||!f.contact.value.trim()){(f.name.value.trim()?f.contact:f.name).focus();return}
+  const body=`Тип: ${f.type.value}\nИмя: ${f.name.value}\nЗаведение: ${f.place.value}\nГород: ${f.city.value}\nКонтакт: ${f.contact.value}\nКомментарий: ${f.msg.value}`;
+  f.classList.add('sent');
+  location.href='mailto:drink.insomnia@bk.ru?subject='+encodeURIComponent('Заявка партнёра — '+(f.place.value||f.name.value))+'&body='+encodeURIComponent(body);
+};
+
+// NAV
+addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>30),{passive:true});
+$('#burger').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu-open'));
+
+// REVEAL + COUNTERS
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,s=el.dataset.suf||'';let st=null;
+    const step=ts=>{st=st||ts;const k=Math.min(1,(ts-st)/1400);el.textContent=Math.round(t*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.rv,.facts>div').forEach(el=>io.observe(el));
+
+// ===== STORY: scroll film v3 (WebGL liquid) =====
+(function(){
+const story=$('#story'),pin=$('#pin'),cv=$('#fx'),ctx=cv.getContext('2d');
+const bw=$('#bwrap'),rot=$('#rot'),fill=$('#fill');
+const caps=['#c0','#c1','#c2','#c3','#c4','#c5'].map(s=>$(s));
+const rail=[...$('#rail').children];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const win=(p,a,b,f=.035)=>Math.min(seg(p,a,a+f),1-seg(p,b-f,b));
+let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=pin.clientWidth;H=pin.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);glSize()}
+
+/* ---------- WebGL liquid inside the glass ---------- */
+let gl=null,prog,U={},gcv=null;
+function initGL(){
+  if(!window.TEX)return;
+  gcv=document.createElement('canvas');gcv.className='glcv';$('#fEmpty').prepend(gcv);
+  gl=gcv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
+  if(!gl){gcv.remove();gcv=null;return}
+  const vs=`attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}`;
+  const fs=`precision highp float;varying vec2 v;
+uniform sampler2D uLiq,uHl;uniform float uLevel,uMix,uT,uPour,uTurb,uJ,uC;uniform vec3 uBg;uniform vec2 uPx;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+void main(){
+  vec4 L=texture2D(uLiq,v);float m=L.a;if(m<.004){gl_FragColor=vec4(0.);return;}
+  float hl=texture2D(uHl,v).a;
+  float e=0.;for(int i=0;i<8;i++){float a=float(i)*.785;e+=texture2D(uLiq,v+vec2(cos(a),sin(a))*uPx*9.).a;}e/=8.;
+  float rim=clamp((m-e)*2.6,0.,1.);
+  vec3 P=L.rgb;float lum=dot(P,vec3(.3,.59,.11));
+  /* surface */
+  float ys=.982-uLevel*.84;
+  float wv=uTurb*(.0045*sin(v.x*19.+uT*6.)+.0025*sin(v.x*43.-uT*10.)+.006*(fbm(vec2(v.x*5.,uT*1.2))-.5))-uPour*.012*exp(-pow((v.x-.5)/.05,2.));
+  wv+=-rim*.006*uLevel;/* meniscus at the walls */
+  ys+=wv;float d=v.y-ys;float below=smoothstep(-.0012,.0012,d);
+  /* two-fluid marbling */
+  float t=uT*.22;vec2 q=v*vec2(2.6,4.4);
+  vec2 w1=vec2(fbm(q+vec2(0.,t)),fbm(q+vec2(5.2,1.3)-t));
+  vec2 w2=vec2(fbm(q+3.*w1+vec2(1.7,9.2)+t*.7),fbm(q+3.*w1+vec2(8.3,2.8)));
+  float f=fbm(q+3.2*w2);
+  float side=v.x+(f-.5)*(.38+uTurb*.45)+(w1.x-.5)*.22;
+  float cw=mix(.10,.8,uMix);
+  float cf=1.-smoothstep(.5-cw,.5+cw,side);
+  cf=mix(cf,uC/(uC+uJ+.0001),step(uC+uJ,.999)*0.);
+  float tr=clamp(lum*2.7,0.,1.);
+  vec3 cof=mix(vec3(.045,.022,.01),vec3(.66,.40,.20),pow(tr,.75));
+  vec3 jui=mix(vec3(.20,.005,.03),vec3(1.,.22,.30),pow(tr,.62));
+  vec3 liq=mix(jui,cof,cf);
+  float lace=smoothstep(.05,.0,abs(f-.52))*(1.-uMix)*.18;liq+=lace*vec3(.5,.25,.18)*tr;
+  liq=mix(liq,P,smoothstep(.45,1.,uMix));
+  /* bubbles */
+  vec2 bq=vec2(v.x*70.,v.y*130.+uT*9.);vec2 bi=floor(bq);vec2 bf=fract(bq)-.5;bf.x+=(h(bi+3.)-.5)*.5;
+  float br=h(bi);float bl=length(bf*vec2(1.,.55));
+  float bub=step(.975,br)*smoothstep(.2,.05,bl)*uTurb*(.35+.65*exp(-pow((v.x-.5)/.18,2.)));
+  liq+=bub*vec3(1.,.92,.88)*.45*below;
+  /* foam / crema band + meniscus line */
+  float foam=smoothstep(0.,.003,d)*smoothstep(.028,.004,d)*(.35+.65*fbm(vec2(v.x*60.,uT*2.)))*uTurb;
+  vec3 foamC=mix(vec3(.93,.70,.66),vec3(.84,.66,.46),cf);
+  liq=mix(liq,foamC,foam*.75);
+  float men=exp(-abs(d)/.0016)*.55;
+  /* empty glass */
+  vec3 glass=uBg*(.955-rim*.30)+vec3(.02)*(1.-rim);
+  glass=mix(glass,uBg*.82,smoothstep(.965,.99,v.y));
+  vec3 col=mix(glass,liq,below*step(.0001,uLevel));
+  col+=men*vec3(1.)*below*step(.001,uLevel)*(1.-uMix*.6);
+  /* inner falling stream */
+  float sx=.5+.0015*sin(v.y*30.-uT*18.);
+  float ww=(.044-.012*smoothstep(.13,.9,v.y))*uPour*(1.+.06*sin(v.y*90.-uT*50.));
+  float dx=(v.x-sx)/max(ww,.0001);
+  float inS=step(.13,v.y)*step(v.y,ys+.004)*smoothstep(1.,.75,abs(dx))*step(.001,uPour);
+  float cs=uC/(uC+uJ+.0001);float js=uJ/(uC+uJ+.0001);
+  vec3 sc=mix(vec3(.80,.09,.19),vec3(.40,.21,.10),cs);
+  vec3 sc2=mix(mix(vec3(.80,.09,.19),vec3(.40,.21,.10),smoothstep(.15,-.15,dx)),sc,abs(cs-js));
+  vec3 stc=sc2*(1.05-dx*dx*.6)+vec3(1.)*smoothstep(.16,0.,abs(dx+.42))*.6+vec3(1.)*smoothstep(.1,0.,abs(dx-.55))*.18;
+  col=mix(col,stc,inS);
+  /* impact splash */
+  vec2 sp=vec2((v.x-sx)*30.,(v.y-ys)*60.+uT*14.);float spl=step(.8,h(floor(sp)))*smoothstep(.45,.1,length(fract(sp)-.5));
+  col=mix(col,sc*1.2,spl*uPour*smoothstep(.05,.0,abs(v.x-sx))*smoothstep(-.035,0.,d)*step(d,0.));
+  /* glass specular from the real photo */
+  col+=hl*vec3(1.)*.92;
+  gl_FragColor=vec4(col*m,m);
+}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o};
+  const a=sh(gl.VERTEX_SHADER,vs),b=sh(gl.FRAGMENT_SHADER,fs);if(!a||!b){gcv.remove();gl=null;return}
+  prog=gl.createProgram();gl.attachShader(prog,a);gl.attachShader(prog,b);gl.linkProgram(prog);gl.useProgram(prog);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  ['uLiq','uHl','uLevel','uMix','uT','uPour','uTurb','uJ','uC','uBg','uPx'].forEach(k=>U[k]=gl.getUniformLocation(prog,k));
+  let ready=0;
+  [['liq',0],['hl',1]].forEach(([k,u])=>{const im=new Image();im.onload=()=>{const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,tx);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.uniform1i(U[k==='liq'?'uLiq':'uHl'],u);if(++ready===2){$('#fEmpty').classList.add('gl-on');draw()}};im.src=TEX[k]});
+  glSize();
+}
+function glSize(){if(!gcv)return;const r=bw.getBoundingClientRect();const k=Math.min(2,devicePixelRatio||1);gcv.width=Math.round(bw.offsetWidth*k);gcv.height=Math.round(bw.offsetHeight*k);gl&&gl.viewport(0,0,gcv.width,gcv.height)}
+function drawGL(s){if(!gl||!$('#fEmpty').classList.contains('gl-on'))return;
+  gl.uniform1f(U.uLevel,s.L);gl.uniform1f(U.uMix,s.m);gl.uniform1f(U.uT,s.t);gl.uniform1f(U.uPour,s.inner);gl.uniform1f(U.uTurb,s.turb);
+  gl.uniform1f(U.uJ,s.j);gl.uniform1f(U.uC,s.c);gl.uniform3f(U.uBg,.925,.906,.878);gl.uniform2f(U.uPx,1/574,1/1229);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+
+addEventListener('resize',()=>{size();draw()});
+
+/* ---------- particles ---------- */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const beans=[...Array(22)].map(()=>({t0:.17+rnd()*.3,d:.10+rnd()*.06,sx:rnd(),sy:rnd(),r:rnd()*6.28,vr:(rnd()-.5)*9,s:.85+rnd()*.5,z:rnd()}));
+const seeds=[...Array(26)].map(()=>({t0:.19+rnd()*.3,d:.09+rnd()*.06,sx:rnd(),sy:rnd(),r:rnd()*6.28,vr:(rnd()-.5)*8,s:.7+rnd()*.6}));
+const FR=['pomegranate','cherry','raspberry','currant','blackberry'].map((n,i)=>{const im=new Image();im.src='img/f-'+n+'.webp';return{im,t0:.19+i*.055,d:.13,sx:.15+i*.17,sy:rnd(),r:(rnd()-.5)*.8,vr:(rnd()-.5)*2.4}});
+function bez(S,C,M,t){const u=1-t;return[u*u*S[0]+2*u*t*C[0]+t*t*M[0],u*u*S[1]+2*u*t*C[1]+t*t*M[1]]}
+function bezD(S,C,M,t){return[2*(1-t)*(C[0]-S[0])+2*t*(M[0]-C[0]),2*(1-t)*(C[1]-S[1])+2*t*(M[1]-C[1])]}
+/* liquid stream as a lit glossy tube */
+function stream(S,C,M,t0,t1,pal,w,T){
+  if(t1-t0<.002)return;const N=64,pts=[];
+  for(let i=0;i<=N;i++){const t=t0+(t1-t0)*i/N;const q=bez(S,C,M,t),dd=bezD(S,C,M,t);const l=Math.hypot(dd[0],dd[1])||1;const nx=-dd[1]/l,ny=dd[0]/l;
+    const thin=1-.40*Math.pow(t,1.6);const wob=Math.sin(t*30-T*16)*.035+Math.sin(t*77+T*23)*.015;
+    pts.push({x:q[0]+nx*wob*w*.5,y:q[1]+ny*wob*w*.5,nx,ny,w:w*thin*(1+Math.sin(t*57-T*26)*.08)})}
+  const band=(a,b,fill)=>{ctx.beginPath();pts.forEach((p,i)=>{const x=p.x+p.nx*p.w*a,y=p.y+p.ny*p.w*a;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+    for(let i=pts.length-1;i>=0;i--){const p=pts[i];ctx.lineTo(p.x+p.nx*p.w*b,p.y+p.ny*p.w*b)}ctx.closePath();ctx.fillStyle=fill;ctx.fill()};
+  ctx.save();ctx.shadowColor='rgba(20,10,5,.18)';ctx.shadowBlur=22;ctx.shadowOffsetY=10;ctx.globalAlpha=.9;band(-.5,.5,pal[1]);ctx.restore();
+  ctx.globalAlpha=.55;band(.18,.5,pal[0]);ctx.globalAlpha=1;band(-.30,.16,pal[2]);
+  band(-.33,-.20,'rgba(255,255,255,.55)');band(.30,.40,'rgba(255,255,255,.18)');
+  for(let k=0;k<pts.length;k+=6){const p=pts[k];const g=(Math.sin(k*1.7-T*18)+1)/2;ctx.fillStyle=`rgba(255,255,255,${.25*g})`;ctx.beginPath();ctx.ellipse(p.x-p.nx*p.w*.26,p.y-p.ny*p.w*.26,p.w*.07,p.w*.22,Math.atan2(p.ny,p.nx)+1.57,0,6.283);ctx.fill()}
+  const h=pts[0];ctx.fillStyle=pal[1];ctx.beginPath();ctx.arc(h.x,h.y,h.w*.5,0,6.283);ctx.fill();
+}
+function drop(x,y,r,pal){const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,pal[2]);g.addColorStop(.7,pal[1]);g.addColorStop(1,pal[0]);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.ellipse(x-r*.35,y-r*.38,r*.22,r*.14,-.6,0,6.283);ctx.fill()}
+function bean(x,y,r,s,z){ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(s,s*(.75+.25*Math.abs(Math.cos(r*1.7))));
+  ctx.shadowColor='rgba(20,10,5,.3)';ctx.shadowBlur=10;ctx.shadowOffsetY=6;
+  const g=ctx.createRadialGradient(-4,-6,1,0,0,15);g.addColorStop(0,'#9a5a30');g.addColorStop(.45,'#5c3118');g.addColorStop(1,'#24100a');
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,10,13.5,0,0,6.283);ctx.fill();ctx.shadowColor='transparent';
+  ctx.strokeStyle='#170904';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(-.5,-12);ctx.bezierCurveTo(4.5,-4,-4.5,4,.5,12);ctx.stroke();
+  ctx.strokeStyle='rgba(214,150,100,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(1.6,-11);ctx.bezierCurveTo(6,-4,-2.6,4,2.2,11);ctx.stroke();
+  ctx.fillStyle='rgba(255,236,220,.35)';ctx.beginPath();ctx.ellipse(-4.5,-5,2.2,4.5,-.35,0,6.283);ctx.fill();ctx.restore()}
+function aril(x,y,r,s){ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(s,s);
+  const g=ctx.createRadialGradient(-2,-3,1,0,0,10);g.addColorStop(0,'#ff8a96');g.addColorStop(.5,'#d0102e');g.addColorStop(1,'#6e0716');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-9);ctx.bezierCurveTo(7,-8,8,4,0,9);ctx.bezierCurveTo(-8,4,-7,-8,0,-9);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.ellipse(-2.4,-3.4,1.6,2.8,-.5,0,6.283);ctx.fill();ctx.restore()}
+
+const PC=['#3a1c0c','#6b3a1c','#b07444'],PJ=['#8a0a20','#c8142f','#ff6676'];
+let P=0,clock=0;
+function draw(){
+  const p=P;ctx.clearRect(0,0,W,H);
+  const f=ease(seg(p,.06,.16)),fb=ease(seg(p,.80,.88));
+  const shake=win(p,.70,.82,.02);
+  const ry=180*f-180*fb;const lift=-6*f*(1-fb);
+  const sc=1-.08*f*(1-fb)+.04*ease(seg(p,.88,.96));
+  const wob=Math.sin(p*240)*14*shake;
+  rot.style.transform=`translateY(${lift}%) rotateY(${ry}deg) rotateZ(${wob}deg) scale(${sc})`;
+  const wide=innerWidth>900;const shx=wide?(1-ease(seg(p,.03,.14)))*.23+ease(seg(p,.88,.97))*.15:0;bw.style.left=(50+shx*100)+'%';
+  const L=ease(seg(p,.24,.60));fill.style.height=(L*84)+'%';
+  const m=ease(seg(p,.44,.70));
+  const r=bw.getBoundingClientRect(),pr=pin.getBoundingClientRect();
+  const bx=r.left-pr.left,by=r.top-pr.top,bwid=r.width,bh=r.height;
+  const M=[bx+bwid*.5,by+bh*.13];
+  const off=Math.min(W*.36,560);
+  const SL=[M[0]-off,-60],SR=[M[0]+off,-60];
+  const CL=[M[0]-off*.12,-40],CR=[M[0]+off*.12,-40];
+  const pin1=ease(seg(p,.18,.27)),pout=ease(seg(p,.50,.58));
+  const pin2=ease(seg(p,.20,.29)),pout2=ease(seg(p,.52,.60));
+  const T=clock;
+  const sw=Math.max(8,bwid*.075);
+  stream(SL,CL,[M[0]-bwid*.025,M[1]],pout,pin1,PC,sw,T);
+  stream(SR,CR,[M[0]+bwid*.025,M[1]],pout2,pin2,PJ,sw,T+1.3);
+  // breakaway droplets along streams
+  const sz=Math.max(.75,bwid/250);
+  [[SL,CL,PC,pin1,pout,0],[SR,CR,PJ,pin2,pout2,1]].forEach(([S,C,pal,a,b,k])=>{if(a-b<.05)return;
+    for(let i=0;i<9;i++){const u=((T*.55+i/9+k*.37)%1);const tt=b+(a-b)*(.15+.8*u);const q=bez(S,C,[M[0],M[1]],tt);const dd=bezD(S,C,[M[0],M[1]],tt);const l=Math.hypot(...dd);
+      const side=(i%2?1:-1)*(sw*.9+u*sw*1.6);drop(q[0]-dd[1]/l*side,q[1]+dd[0]/l*side+u*10,(1.6+2.6*((i*7)%5)/5)*sz*(1-u*.5),pal)}});
+  const inner=Math.min(seg(pin1,.92,1),1-pout)*(1-ease(seg(p,.57,.61)));
+  const turb=cl(Math.max(inner,1-seg(p,.60,.74))*seg(p,.24,.27));
+  // beans (left) and fruit (right) fly into the neck
+  for(const b of beans){const t=(p-b.t0)/b.d;if(t<=0||t>=.92)continue;
+    const S=[SL[0]-100+b.sx*240,-40-b.sy*140];const C=[(S[0]+M[0])/2-40,S[1]-90];const q=bez(S,C,[M[0]-bwid*.04,M[1]],ease(t));
+    bean(q[0],q[1],b.r+b.vr*t,b.s*sz*1.35*(1-.45*t),b.z)}
+  for(const b of seeds){const t=(p-b.t0)/b.d;if(t<=0||t>=.92)continue;
+    const S=[SR[0]-140+b.sx*240,-40-b.sy*140];const C=[(S[0]+M[0])/2+40,S[1]-90];const q=bez(S,C,[M[0]+bwid*.04,M[1]],ease(t));
+    aril(q[0],q[1],b.r+b.vr*t,b.s*sz*(1-.4*t))}
+  for(const fr of FR){const t=(p-fr.t0)/fr.d;if(t<=0||t>=.9||!fr.im.complete)continue;
+    const S=[SR[0]+60-fr.sx*120,-160-fr.sy*80];const C=[S[0]+80,M[1]-120];const q=bez(S,C,[M[0]+bwid*.03,M[1]],ease(t));
+    const s=(1-.85*ease(t))*sz*.8;const w=fr.im.width*s,h=fr.im.height*s;
+    ctx.save();ctx.globalAlpha=1-seg(t,.7,.9);ctx.translate(q[0],q[1]);ctx.rotate(fr.r+fr.vr*t);ctx.shadowColor='rgba(20,10,5,.28)';ctx.shadowBlur=16;ctx.shadowOffsetY=10;ctx.drawImage(fr.im,-w/2,-h/2,w,h);ctx.restore()}
+  drawGL({L,m,t:T,inner,turb,c:pin1*(1-pout),j:pin2*(1-pout2)});
+  // captions
+  const vis=[1-seg(p,.07,.12),win(p,.17,.45),win(p,.2,.47),win(p,.47,.68),win(p,.70,.82),seg(p,.90,.96)];
+  caps.forEach((c,i)=>{const v=vis[i];c.style.opacity=v;c.style.visibility=v>.01?'visible':'hidden';
+    const base=i===0?'translateY(-50%)':i===4?'translate(-50%,-50%)':i===5?'translateY(-50%)':'';
+    const mob=innerWidth<=900&&(i===0||i===5)?'':base;
+    c.style.transform=`${mob} translateY(${(1-v)*30}px)`});
+  $('#c4').style.transform=`translate(-50%,-50%) scale(${.9+.1*vis[4]})`;
+  rail.forEach((d,i)=>d.classList.toggle('on',vis.indexOf(Math.max(...vis))===i));
+  $('#hint').style.opacity=1-seg(p,0,.04);
+  $('#bgword').style.transform=`translate(${-p*60}%,-50%)`;
+  const sb=ease(seg(p,.88,.98));
+  [['#sL2',-.98,-.2],['#sL1',-.58,-.1],['#sR1',.58,.1],['#sR2',.98,.2]].forEach(([id,k,rz])=>{const e=$(id);
+    e.style.left=(M[0])+'px';e.style.opacity=sb;e.style.transform=`translateX(calc(-50% + ${k*bwid*1.15*sb}px)) rotate(${rz*20*(1-sb)}deg) scale(${.7+.3*sb})`});
+}
+/* one loop at the display's refresh rate (60/120/144 Hz) while the film is on screen */
+let T=0,vis=true,last=performance.now();
+function target(){const rr=story.getBoundingClientRect();const tot=story.offsetHeight-innerHeight;T=cl(-rr.top/tot)}
+function loop(now){const dt=Math.min(50,now-last);last=now;
+  if(vis){const k=1-Math.pow(1-.14,dt/8.33);P+=(T-P)*k;if(Math.abs(T-P)<.00003)P=T;clock+=dt/1000;draw()}
+  requestAnimationFrame(loop)}
+new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting)).observe(story);
+addEventListener('scroll',target,{passive:true});
+size();initGL();target();P=T;draw();requestAnimationFrame(loop);
+window.__story=p=>{T=P=p;draw()};
+if(/^#p=/.test(location.hash)){T=P=parseFloat(location.hash.slice(3));pin.style.position='fixed';pin.style.inset='0';clock=2.2+P*24;draw();setTimeout(draw,300)}
+})();
+
+
+addEventListener('load',()=>document.body.classList.add('loaded'));
+setTimeout(()=>document.body.classList.add('loaded'),600);
+</script>
+</body>
+</html>
