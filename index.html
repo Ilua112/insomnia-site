@@ -22,7 +22,7 @@
 html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body.menu-open{overflow:hidden}
+html:has(body.menu-open),body.menu-open{overflow:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
@@ -49,7 +49,9 @@ h2{font-size:clamp(34px,6.4vw,104px);text-transform:uppercase;overflow-wrap:brea
 
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s}
-.nav.solid{background:rgba(238,234,227,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav.solid,.menu-open .nav{background:var(--paper);box-shadow:0 1px 0 var(--line)}
+.nav:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:160px;background:var(--paper);opacity:0}
+.nav.solid:before,.menu-open .nav:before{opacity:1}
 .nav{padding-top:env(safe-area-inset-top)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--navh)}
 .logo{display:flex;align-items:center;font-weight:900;font-size:24px;letter-spacing:.06em}
@@ -119,7 +121,7 @@ h2{font-size:clamp(34px,6.4vw,104px);text-transform:uppercase;overflow-wrap:brea
   .c1 h3,.c2 h3,.c3 h3{font-size:min(8.6vw,5svh);margin:8px 0 10px}
   .c1 p,.c2 p,.c3 p{font-size:15px;line-height:1.45;max-width:30em}
   .c2{text-align:left}.c2 p{margin-left:0}
-  .c5 .h1end{font-size:min(10vw,5.6svh)}
+  .c5 .h1end{font-size:min(9.2vw,5.4svh)}
   .c5 .cta{margin-top:16px;gap:8px;flex-wrap:nowrap}.c5 .btn{padding:13px 14px;font-size:12px;white-space:nowrap}
   .c4 .shake{font-size:24vw}
   .side{height:22svh;bottom:2.5svh}
@@ -200,16 +202,13 @@ section{position:relative}
 .eq .op{font-size:40px;font-weight:900}
 .eq .c.no{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .eq .c.no small{color:#E8516A}
-.vit{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.vit .frame{padding:30px}
+.vit .frame{display:grid;grid-template-columns:1fr auto;gap:clamp(18px,3vw,44px)}
+.vit .frame{padding:36px}.vit .frame>div+div{border-left:1.2px solid var(--line);padding-left:clamp(16px,3vw,44px)}
 .vit .mono{color:var(--muted);margin-bottom:18px;display:block}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills b{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
 .diam{display:grid;grid-template-columns:repeat(2,58px);gap:6px}
 .diam b{width:58px;height:58px;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.serve{grid-column:1/-1;display:flex;gap:22px;align-items:center}
-.serve svg{width:120px;flex:none}
-.serve p{font-size:17px;line-height:1.5;font-weight:500}
 
 /* WHERE */
 .where{background:var(--ink);color:var(--cream)}
@@ -329,7 +328,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
   .nav ul,.nav .btn{display:none}
   .burger{display:block}
   .menu-open .nav{background:var(--paper)}
-  .menu-open .nav ul{display:flex;position:fixed;inset:calc(var(--navh) + env(safe-area-inset-top)) 0 0 0;background:var(--paper);flex-direction:column;padding:40px var(--pad);gap:26px}
+  .menu-open .nav ul{display:flex;position:fixed;inset:calc(var(--navh) + env(safe-area-inset-top)) 0 0 0;background:var(--paper);flex-direction:column;padding:40px var(--pad);gap:26px;overflow-y:auto;z-index:60}
   .menu-open .nav ul a{font-size:30px;font-weight:900}
   .flav .inner{grid-template-columns:1fr;min-height:0;padding:20px 0}
   .ftabs{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
@@ -346,7 +345,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
   .calc{grid-template-columns:1fr}.calc .out{text-align:left}
   .eq .c{width:84px;height:84px;font-size:13px}.eq{gap:10px}.eq .op{font-size:28px}
   .terms{padding:26px 22px}
-  .proc,.part .why,.docs,.vit,.row2{grid-template-columns:1fr}
+  .proc,.part .why,.docs,.row2{grid-template-columns:1fr}
   .timeline{grid-template-columns:1fr}
   .plist a{grid-template-columns:44px 1fr}.plist .go{display:none}
   .faq details p{padding-right:0}
@@ -372,8 +371,8 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
   .proc .frame{padding:30px 24px 26px}.proc .ic{width:52px;height:52px;margin-bottom:22px}.proc h3{font-size:24px}.proc p{font-size:16px}
   .timeline .h{font-size:84px}.timeline p{font-size:16px}.ticks{font-size:11px}.ticks .mid{display:none}
   .eq{flex-wrap:nowrap;gap:5px;margin:26px 0}.eq .c{flex:1 1 0;width:auto;height:auto;aspect-ratio:1;font-size:clamp(11px,3.3vw,14px);min-width:0}.eq .c:not(.no) small{display:none}.eq .op{font-size:20px}
-  .vit{gap:14px}.vit .frame{padding:22px}.pills b{width:44px;height:44px;font-size:14px}
-  .serve{flex-direction:column;align-items:flex-start;gap:14px}.serve svg{width:96px}.serve p{font-size:16px}
+  .vit .frame{padding:24px 20px}.vit .mono{font-size:11px;letter-spacing:.08em}.pills{gap:6px}.pills b{width:40px;height:40px;font-size:13px}.diam{grid-template-columns:repeat(2,46px);gap:5px}.diam b{width:46px;height:46px;font-size:13px}.eq .c.no small{font-size:7.5px;letter-spacing:0;line-height:1.15;margin-top:2px}
+  .comp>*{min-width:0}.comp h2{font-size:min(34px,9vw)!important}
   .mapbox{display:none}
   .plist a{padding:16px 4px;gap:12px}.plist b{font-size:18px}.plist span{font-size:14px}.plist .no{width:34px;height:34px;font-size:13px}
   .online{padding:20px}.online b{font-size:22px}.online .btn{width:100%;justify-content:center}
@@ -382,7 +381,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
   .ptab th{padding:8px 4px}.ptab td{padding:12px 4px}
   .calc input[type=range]{height:32px}
   .calc .out b{font-size:30px}
-  .join h2{font-size:min(10vw,52px)}
+  .join>*{min-width:0}.join h2{font-size:min(9vw,52px)}
   .join .steps{margin-top:26px}.join .steps p{font-size:16px}
   form.frame{padding:24px 20px}
   .chips span{padding:9px 12px;font-size:14px}
@@ -540,11 +539,10 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
       </div>
       <p class="lead">Основа напитка — мягкая бутилированная вода, отборное зерно и натуральный концентрированный сок. Ничего лишнего, поэтому вкус чистый и честный.</p>
     </div>
-    <div class="vit rv d2">
-      <div class="frame"><span class="mono">Витамины</span><div class="pills"><b>A</b><b>B1</b><b>B2</b><b>B6</b><b>B12</b><b>C</b><b>E</b><b>K</b><b>PP</b></div></div>
-      <div class="frame"><span class="mono">Минералы</span><div class="diam"><b>Ca</b><b>Mg</b><b>P</b><b>Fe</b></div></div>
-      <div class="frame serve"><svg viewBox="0 0 120 70" fill="currentColor"><rect x="4" y="16" width="20" height="50" rx="3"/><rect x="9" y="6" width="10" height="12"/><rect x="30" y="16" width="20" height="50" rx="3"/><rect x="35" y="6" width="10" height="12"/><path d="M60 40h12M66 34v12" stroke="currentColor" stroke-width="4"/><rect x="80" y="38" width="16" height="16" rx="2" transform="rotate(-12 88 46)"/><rect x="96" y="26" width="16" height="16" rx="2" transform="rotate(10 104 34)"/><rect x="98" y="48" width="16" height="16" rx="2"/></svg><div><span class="mono" style="color:var(--muted)">Perfect with</span><p style="margin-top:8px">Пейте охлаждённым, со льдом. Встряхните бутылку перед открытием — <b>shake it up</b>.</p></div></div>
-    </div>
+    <div class="vit rv d2"><div class="frame">
+      <div><span class="mono">Витамины</span><div class="pills"><b>A</b><b>B1</b><b>B2</b><b>B6</b><b>B12</b><b>C</b><b>E</b><b>K</b><b>PP</b></div></div>
+      <div><span class="mono">Минералы</span><div class="diam"><b>Ca</b><b>Mg</b><b>P</b><b>Fe</b></div></div>
+    </div></div>
   </div>
 </section>
 
@@ -669,11 +667,11 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,8vw,120px) 0 
   <div class="wrap">
     <div class="sec-head"><div class="rv"><div class="kick">Вопросы</div><h2>Коротко<br>о главном</h2></div></div>
     <div class="faq rv">
-      <details><summary>Чем cold brew отличается от обычного кофе со льдом?<i></i></summary><p>Обычный кофе со льдом — это горячая заварка, которую охладили. Cold brew с самого начала готовится в холодной воде и настаивается 24 часа. Вкус получается мягче, без горечи и резкой кислотности.</p></details>
-      <details><summary>Есть ли в напитке сахар?<i></i></summary><p>Только природный — тот, что содержится в натуральном ягодном соке. Мы не добавляем сахар, подсластители и заменители: лёгкая сладость и кислинка напитка — от самих ягод.</p></details>
-      <details><summary>Сколько хранится бутылка и как её хранить?<i></i></summary><p>Храните в холодильнике и встряхните перед открытием. Срок годности указан на этикетке каждой бутылки.</p></details>
-      <details><summary>Можно ли заказать для себя, а не для заведения?<i></i></summary><p>Да — онлайн через Ecomarket или в любой из точек из списка выше.</p></details>
-      <details><summary>Какая минимальная партия для заведения?<i></i></summary><p>4 короба по 24 бутылки (96 бутылок). Цена за бутылку зависит от объёма заказа — смотрите шкалу в разделе для партнёров.</p></details>
+      <details><summary>Чем колд брю (cold brew) отличается от кофе со льдом?<i></i></summary><p>Кофе со льдом обычно заваривают горячим, а затем охлаждают. Для INSOMNIA мы настаиваем молотую арабику в холодной воде 24 часа. Затем добавляем натуральный концентрированный сок. Он дополняет мягкий вкус кофе ягодными или фруктовыми нотами.</p></details>
+      <details><summary>Есть ли в INSOMNIA сахар?<i></i></summary><p>В напитке есть сахара, которые естественным образом содержатся в соке. Отдельно сахар и подсластители мы не добавляем.</p></details>
+      <details><summary>Как хранить INSOMNIA и какой у него срок годности?<i></i></summary><p>Храните закрытую бутылку при температуре от +8 до +20 °C в сухом месте, вдали от прямых солнечных лучей. Срок годности — до 120 суток с даты изготовления. Точная дата указана на этикетке. Перед подачей охладите напиток и встряхните бутылку.</p></details>
+      <details><summary>Где купить INSOMNIA в розницу?<i></i></summary><p>Закажите напиток онлайн через Ecomarket или купите его в одной из точек продаж, указанных выше на странице.</p></details>
+      <details><summary>Какой минимальный заказ для заведений?<i></i></summary><p>Минимальный заказ — 96 бутылок по 250 мл. Это 4 короба по 24 бутылки. Цена за бутылку зависит от объёма заказа. Актуальные цены указаны в разделе для партнёров.</p></details>
     </div>
   </div>
 </section>
@@ -937,7 +935,7 @@ function draw(){
   const wob=Math.sin(p*240)*14*shake;
   rot.style.transform=`translateY(${lift}%) rotateY(${ry}deg) rotateZ(${wob}deg) scale(${sc})`;
   const mob=MOB(),wide=!mob;const shx=wide?(1-ease(seg(p,.03,.14)))*.23+ease(seg(p,.88,.97))*.15:0;bw.style.left=(50+shx*100)+'%';
-  if(mob){const e=ease(seg(p,.86,.97));bw.style.top=(61+7*e)+'%';rot.style.transform+=` scale(${1-.1*e})`}else bw.style.top='';
+  if(mob){const e=ease(seg(p,.86,.97));bw.style.top=(61+8.5*e)+'%';rot.style.transform+=` scale(${1-.2*e})`}else bw.style.top='';
   const L=ease(seg(p,.24,.60));fill.style.height=(L*84)+'%';
   const m=ease(seg(p,.44,.70));
   const r=bw.getBoundingClientRect(),pr=pin.getBoundingClientRect();
