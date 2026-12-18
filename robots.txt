@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://insomniadrink.ru/sitemap.xml
